@@ -31,6 +31,7 @@ This project was built as a university assignment to practice the basics of cont
 ├── Dockerfile
 ├── deployment.yaml
 ├── index.html
+├── README.md
 └── style.css
 ```
 
