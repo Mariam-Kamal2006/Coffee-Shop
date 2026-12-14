@@ -1,106 +1,162 @@
-# Coffee Shop — Docker & Kubernetes Project
+# Coffee Shop – Docker & Kubernetes Project
 
-A simple Coffee Shop web page, packaged as a Docker image, published on Docker Hub, and deployed on Kubernetes with 3 replicas.
+A simple Coffee Shop web application built using HTML, CSS, and Node.js, containerized with Docker, and managed using Docker Compose. The project also demonstrates deploying containerized applications on Kubernetes.
 
 ## About the Project
 
-This project was built as a university assignment to practice the basics of containerization and orchestration:
+This project was developed as a university assignment to practice containerization and orchestration using Docker and Kubernetes.
 
-1. Build a simple web application.
-2. Containerize it with a **Dockerfile** (using `nginx:alpine` as the base image).
-3. Build the image and run it in a container locally.
-4. Push the image to **Docker Hub**.
-5. Deploy it on **Kubernetes** using a Deployment with **3 replicas** (3 Pods).
+The project demonstrates:
+
+1. Building a Coffee Shop web application.
+2. Creating Dockerfiles for the Frontend and Backend.
+3. Using Nginx to serve the Frontend.
+4. Using Node.js to run the Backend.
+5. Building Docker Images.
+6. Running multiple containers using Docker Compose.
+7. Publishing Docker Images to Docker Hub.
+8. Deploying the application on Kubernetes using a Deployment with 3 replicas.
 
 ## Project Details
 
 | Item | Value |
 |---|---|
-| Project name | Coffee Shop |
-| Docker image (local) | `coffee-image` |
-| Container name | `coffee-container` |
-| Port | `8088` (host) → `80` (container) |
-| Base image | `nginx:alpine` |
+| Project Name | Coffee Shop |
+| Frontend | HTML, CSS, Nginx |
+| Backend | Node.js |
+| Base Image (Frontend) | nginx:alpine |
+| Base Image (Backend) | node:20-alpine |
+| Frontend Port | 8088 |
+| Backend Port | 5000 |
+| Containerization | Docker |
+| Orchestration | Docker Compose & Kubernetes |
 | Docker Hub | https://hub.docker.com/r/mariamkamal20/coffee-shop |
-
 
 ## Project Structure
 
-```
+```text
 .
 ├── Dockerfile
-├── README.md
-├── deployment.yaml
+├── Dockerfile1
 ├── index.html
-└── style.css
+├── style.css
+├── index.js
+├── package.json
+├── compose.yaml
+├── deployment.yaml
+└── README.md
 ```
 
-## Run Locally with Docker
+## Docker Implementation
 
-**1. Build the image**
+### 1. Frontend Dockerfile
+
+Uses `nginx:alpine` as the base image to serve the Coffee Shop website.
+
+### 2. Backend Dockerfile
+
+Uses `node:20-alpine` to build and run the Node.js Backend application.
+
+### 3. Package Management
+
+The `package.json` file defines the project dependencies and scripts required to run the Backend.
+
+### 4. Backend Application
+
+The `index.js` file contains the Backend server implementation.
+
+## Running the Project with Docker Compose
+
+Docker Compose allows us to build and run multiple services together.
+
+**Build and start the services:**
 
 ```bash
-docker build -t coffee-image .
+docker compose up -d --build
 ```
 
-**2. Run the container**
+**Check running containers:**
 
 ```bash
-docker run -d -p 8088:80 --name coffee-container coffee-image
+docker compose ps
 ```
 
-**3. Open the application**
-
-```
-http://localhost:8088
-```
-
-**4. Stop and remove the container**
+**View logs:**
 
 ```bash
-docker stop coffee-container
-docker rm coffee-container
+docker compose logs
 ```
 
-## Push the Image to Docker Hub
+**Stop the services:**
 
 ```bash
-docker login
-docker tag coffee-image mariamkamal20/coffee-shop:1.0
-docker push mariamkamal20/coffee-shop:1.0
+docker compose down
 ```
 
-Image link: https://hub.docker.com/r/mariamkamal20/coffee-shop
+## Docker Hub
 
-## Deploy on Kubernetes
+The Docker Images are published on Docker Hub.
 
-The Deployment runs 3 replicas of the image from Docker Hub.
+Image Repository:
+
+https://hub.docker.com/r/mariamkamal20/coffee-shop
+
+## Kubernetes Deployment
+
+The project also demonstrates Kubernetes Deployment.
+
+The Deployment configuration runs 3 replicas of the application.
+
+**Apply the deployment:**
 
 ```bash
 kubectl apply -f deployment.yaml
+```
+
+**Check deployments:**
+
+```bash
 kubectl get deployments
+```
+
+**Check Pods:**
+
+```bash
 kubectl get pods
 ```
 
-Expected result: 3 Pods in the `Running` state.
+Expected result: 3 running Pods.
 
-### Useful Commands
+### Useful Kubernetes Commands
 
 ```bash
 kubectl describe deployment <deployment-name>
+
 kubectl logs <pod-name>
+
 kubectl scale deployment <deployment-name> --replicas=5
-kubectl delete pod <pod-name>     # a new Pod is created automatically
+
+kubectl delete pod <pod-name>
 ```
+
+Kubernetes automatically creates a replacement Pod when a Pod managed by the Deployment is deleted.
 
 ## Technologies Used
 
-- HTML
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Nginx
 - Docker
-- Nginx (alpine)
+- Docker Compose
 - Docker Hub
 - Kubernetes
 
 ## Author
 
-Mariam Kamal — [GitHub](https://github.com/Mariam-Kamal2006)
+Mariam Kamal
+
+GitHub: https://github.com/Mariam-Kamal2006
+
+Docker Hub: https://hub.docker.com/r/mariamkamal20/coffee-shop
